@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    container_name: taskflow-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: "Data Source=/data/taskflow.db"
+      Jwt__Issuer: "TaskFlow"
+      Jwt__Audience: "TaskFlowClients"
+      Jwt__Secret: "CHANGE_ME_TO_A_LONG_RANDOM_VALUE_AT_LEAST_32_CHARS"
+      Jwt__ExpiryMinutes: "120"
+    volumes:
+      - taskflow-data:/data
+    restart: unless-stopped
+
+volumes:
+  taskflow-data:

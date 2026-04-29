@@ -1,0 +1,60 @@
+@TaskFlow.Api_HostAddress = http://localhost:5217
+@email = demo@taskflow.dev
+@password = Demo123!Pass
+@token =
+
+### Health check
+GET {{TaskFlow.Api_HostAddress}}/health
+
+### Register a new user
+POST {{TaskFlow.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "displayName": "Demo User"
+}
+
+### Login (copy token from response into @token above)
+POST {{TaskFlow.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Create a category
+POST {{TaskFlow.Api_HostAddress}}/api/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Work",
+  "color": "#1A8CFF"
+}
+
+### List categories
+GET {{TaskFlow.Api_HostAddress}}/api/categories
+Authorization: Bearer {{token}}
+
+### Create a task
+POST {{TaskFlow.Api_HostAddress}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Polish portfolio README",
+  "description": "Add badges and screenshots",
+  "priority": 2,
+  "dueDate": "2026-05-15T17:00:00Z"
+}
+
+### List tasks with filtering and sorting
+GET {{TaskFlow.Api_HostAddress}}/api/tasks?status=0&sortBy=priority&sortDescending=true&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Get task stats (counts by status, overdue, due today)
+GET {{TaskFlow.Api_HostAddress}}/api/tasks/stats
+Authorization: Bearer {{token}}
